@@ -60,15 +60,6 @@ elif pacman -Qi paru &>/dev/null ; then
    aurhelper="paru"
 fi
 
-auto_sudo() {
-  # Usage: auto_sudo <command> [args...]
-  if [[ $EUID -eq 0 ]]; then
-    "$@"
-  else
-    sudo "$@"
-  fi
-}
-
 function in {
     local -a inPkg=("$@")
     local -a arch=()
@@ -116,7 +107,16 @@ function print-pokemon {
     fi
 }
 
+function print-legendary {
+    if [[ $(tput lines) -lt 40 ]]; then
+        pokemon-colorscripts --no-title --legendary -r
+    else
+        pokemon-colorscripts --no-title --legendary -r -b
+    fi
+}
+
 # Helpful aliases
+alias cl='command clear; print-legendary' # clear terminal and generate a random legendary pokemon
 alias clear='clear; print-pokemon' # clear terminal and generate a random pokemon
 alias c='clear'
 alias celar='clear'
@@ -175,7 +175,6 @@ alias d="make debug"
 alias re="make re"
 alias cre="clear; make re"
 alias py="python"
-alias lockScreenBackground="/home/quentin/my_scripts/lockScreenBackground.sh"
 alias down="docker compose down --volumes"
 alias up="docker-compose up --build"
 alias ealias="code ~/.zshrc"
@@ -190,6 +189,8 @@ alias startdb="sudo systemctl start postgresql"
 alias restartdb="sudo systemctl restart postgresql"
 alias wip="git add .; git commit -m "wip" --no-verify"
 alias link_steam="~/my_scripts/link_steam.sh"
+alias spotify="/opt/spotify"
+alias note="nano ~/.note"
 
 # Handy change dir shortcuts
 alias ..='cd ..'
