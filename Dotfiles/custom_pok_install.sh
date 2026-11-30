@@ -2,7 +2,7 @@
 
 INSTALL_DIR="${HOME}/pok"
 DIR_PATH="${HOME}/tmp/pokemon-colorscripts"
-DOTFILES_DIR="${HOME}/dotfiles/Dotfiles"
+DOTFILES_DIR="${HOME}/tmp/pokemon-colorscripts/"
 
 # A basic install script for pokemon-colorscripts
 
