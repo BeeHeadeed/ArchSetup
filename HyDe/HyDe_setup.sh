@@ -1,4 +1,9 @@
-# pacstrap -K /mnt base linux linux-firmware
+# pacstrap -K /mnt base base-devel linux linux-headers linux-firmware sudo git nano vim fastfetch htop make cmake curl wget bluez bluez-utils networkmanager cargo gcc mpv pipewire efibootmgr grub dosfstools mtools
+# genfstab -U /mnt >> /mnt/etc/fstab
+
+#arch-chroot /mnt
+# user creation
+
 
 auto_sudo() {
   # Usage: auto_sudo <command> [args...]
