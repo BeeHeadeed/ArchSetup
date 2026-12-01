@@ -10,8 +10,14 @@ if [ -d "$DIR_PATH" ]; then
     echo "Directory $DIR_PATH already exists. Removing it."
     rm -rf "$DIR_PATH"
 fi
+if [ -d "$INSTALL_DIR" ]; then
+    echo "Directory $INSTALL_DIR already exists. Removing it."
+    rm -rf "$INSTALL_DIR"
+fi
+chmod 777 -R $INSTALL_DIR
+
 git clone https://github.com/BeeHeadeed/more-pokemon-colorscript.git $DIR_PATH
-chmod 777 -R ${HOME}/tmp/
+chmod 777 -R $DIR_PATH
 
 $DIR_PATH/install.sh $INSTALL_DIR $DOTFILES_DIR || return 1
 
