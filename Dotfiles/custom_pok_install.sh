@@ -2,7 +2,7 @@
 
 INSTALL_DIR="${HOME}/pok"
 DIR_PATH="${HOME}/tmp/pokemon-colorscripts"
-DOTFILES_DIR="${HOME}/tmp/pokemon-colorscripts/"
+DOTFILES_DIR="${HOME}/pokemon-colorscripts/"
 
 # A basic install script for pokemon-colorscripts
 
@@ -15,4 +15,4 @@ chmod 777 -R ${HOME}/tmp/
 
 $DIR_PATH/install.sh $INSTALL_DIR $DOTFILES_DIR || return 1
 
-export PATH="$INSTALL_DIR/pokemon-colorscripts:$PATH"
+export PATH="$DOTFILES_DIR:$PATH"
