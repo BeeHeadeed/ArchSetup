@@ -13,6 +13,7 @@ fi
 if [ -d "$INSTALL_DIR" ]; then
     echo "Directory $INSTALL_DIR already exists. Removing it."
     rm -rf "$INSTALL_DIR"
+    mkdir -p "$INSTALL_DIR"
 fi
 chmod 777 -R $INSTALL_DIR
 
